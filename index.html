@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo de joias</title>
-<meta name="claude:search" content="Catálogo interativo de joias em prata 925 com pedra personalizada. O cliente escolhe a cor, a pedra (com fotos reais), a lapidação desenhada como pedra facetada, o tipo de joia (anel, brinco ou pingente), uma base em prata das linhas Comum ou Premium com foto e os tamanhos de pedra que ela aceita, e copia o pedido para enviar ao vendedor. Tem vitrine de bases filtrada por tipo, linha e formato.">
+<meta name="claude:search" content="Catálogo interativo de joias em prata 925 com pedra personalizada. O cliente escolhe a cor, a pedra (com fotos reais), a lapidação desenhada como pedra facetada, o tipo de joia (anel, brinco, pingente ou pulseira), modelo feminino ou masculino, uma base em prata das linhas Comum ou Premium com foto e os tamanhos de pedra que ela aceita, e copia o pedido para enviar ao vendedor. Tem vitrine de bases filtrada por tipo, linha e formato.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -65,6 +65,7 @@ nav.top a.go{background:#fff;color:var(--wine)}
 .opt:hover{border-color:var(--wine2);transform:translateY(-2px)}
 .opt.sel{border-color:var(--wine2);box-shadow:0 0 0 3px color-mix(in srgb,var(--wine2) 25%,transparent)}
 .opt svg{width:72px;height:72px}
+.opt .sym{font-size:56px;line-height:72px;height:72px;color:var(--wine2)}
 .opt.cut svg{width:100px;height:100px}
 .opt b{font-size:15px}
 .opt span{font-size:13px;color:var(--mute);line-height:1.35}
@@ -77,6 +78,18 @@ footer details{max-width:900px;margin:10px auto 0;text-align:left}footer summary
 .tag.p{background:var(--wine2);color:#fff}
 .basecard{text-align:left;align-items:stretch}
 .basecard .pic{background:var(--silver);border-radius:10px;overflow:hidden}
+.bw{position:relative;display:flex}.bw>.opt{flex:1}
+.zb{position:absolute;top:15.5px;left:13.5px;right:13.5px;aspect-ratio:1;border:0;padding:0;background:transparent;border-radius:10px;cursor:zoom-in}
+.zb i,.basecard .pic .zi{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25);font-style:normal}
+.zb i svg,.basecard .pic .zi svg{width:18px;height:18px}
+.zb:focus-visible{outline:3px solid var(--wine2);outline-offset:2px}
+.basecard .pic{position:relative}
+button.pic{border:0;padding:0;cursor:zoom-in;width:100%;display:block}
+#zoom{border:0;border-radius:16px;padding:14px;max-width:min(92vw,560px);width:100%;background:var(--card);color:var(--ink)}
+#zoom::backdrop{background:rgba(20,10,15,.72)}
+#zoom .zsp{width:100%;aspect-ratio:1;border-radius:10px;background-repeat:no-repeat;background-color:#fff}
+#zoom .zcap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+#zoom .zcap b{display:block}#zoom .zcap span{font-size:13px;color:var(--mute)}
 .basecard .pic svg{width:120px;height:120px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sizes{display:flex;flex-wrap:wrap;gap:10px}
@@ -100,13 +113,14 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 textarea#pedido{width:100%;min-height:150px;margin-top:12px;font:15px/1.5 Manrope,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft);color:var(--ink)}
 
 /* vitrine */
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .cats button{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;min-height:44px;text-align:left}
 .cats button svg{width:56px;height:56px;flex:none}
 .cats button b{font-family:"Cormorant Garamond",serif;font-size:24px;display:block}
 .cats button span{font-size:13px;color:var(--mute)}
 .cats button.on{border-color:var(--wine2);background:var(--soft)}
-@media(max-width:600px){.cats{grid-template-columns:1fr}}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cats{grid-template-columns:1fr}}
 
 /* info */
 .info{background:var(--wine);color:#fff}
@@ -128,6 +142,7 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:13px;text-align:ce
   <a href="#aneis">Anéis</a>
   <a href="#brincos">Brincos</a>
   <a href="#pingentes">Pingentes</a>
+  <a href="#pulseiras">Pulseiras</a>
   <a href="#como-funciona">Como funciona</a>
 </nav>
 
@@ -167,7 +182,7 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:13px;text-align:ce
   <div class="wrap">
     <div class="head">
       <h2>Monte sua joia</h2>
-      <p>Seis passos rápidos. Ao voltar um passo, a escolha dele é desfeita para você escolher de novo.</p>
+      <p>Sete passos rápidos. Ao voltar um passo, a escolha dele é desfeita para você escolher de novo.</p>
       <button class="btn ghost" id="reset" data-reset hidden>Começar de novo</button>
     </div>
     <div class="steps" id="steps" role="tablist" aria-label="Passos"></div>
@@ -179,7 +194,7 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:13px;text-align:ce
   <div class="wrap">
     <div class="head">
       <h2>Vitrine de bases</h2>
-      <p>Quer ver só anéis? Escolha o tipo e a linha e veja apenas o que interessa. Gostou de uma base? Comece a montar a partir dela.</p>
+      <p>Quer ver só anéis, ou só modelos masculinos? Escolha o tipo, o modelo e a linha e veja apenas o que interessa. Gostou de uma base? Comece a montar a partir dela.</p>
     </div>
     <div class="cats" id="cats"></div>
     <div class="filters" id="linhas"></div>
@@ -202,6 +217,7 @@ footer{padding:20px max(5vw,16px);color:var(--mute);font-size:13px;text-align:ce
   </div>
 </section>
 
+<dialog id="zoom" aria-label="Foto ampliada da base"><div class="zsp" id="zsp" role="img"></div><div class="zcap"><div><b id="zname"></b><span id="zcode"></span></div><button class="btn ghost" data-zclose>Fechar</button></div></dialog>
 <footer>Prata 925 com pedra personalizada. Preço informado pelo vendedor. Pagamento via Pix.<details><summary>Créditos das fotos das pedras</summary><p>Fotos ilustrativas do Wikimedia Commons e da loja GemSelect. A pedra da sua joia pode variar em tom e formato.</p><ul id="creditos"></ul></details></footer>
 
 <script>
@@ -240,7 +256,7 @@ const LAPS=[
  ['redonda','Redonda (brilhante)'],['oval','Oval'],['navete','Marquise (navete)'],['gota','Pera (gota)'],['esmeralda','Esmeralda'],['princesa','Princess'],
  ['almofada','Cushion (almofada)'],['coracao','Coração'],['trilhao','Trillion (triângulo)'],['baguete','Baguete'],['cabochao','Cabochão']
 ];
-const TIPOS=[['anel','Anel','Anéis','aneis'],['brinco','Brinco','Brincos','brincos'],['pingente','Pingente','Pingentes','pingentes']];
+const TIPOS=[['anel','Anel','Anéis','aneis'],['brinco','Brinco','Brincos','brincos'],['pingente','Pingente','Pingentes','pingentes'],['pulseira','Pulseira','Pulseiras','pulseiras']];
 let BASES=[]; // carregado de data/bases.json
 
 /* ---------- DESENHOS ---------- */
@@ -320,6 +336,10 @@ const jewel=(tipo,estilo,cut,col)=>{
    if(estilo==='trilogia')g+=mini(cut,col,x,34,.13)+mini(cut,col,x,52,.13)+mini(cut,col,x,70,.13);
    else g+=`<circle cx="${x}" cy="30" r="4" fill="url(#sv)"/>`+mini(cut,col,x,58,.28);
   });
+ }else if(tipo==='pulseira'){
+  g=`<ellipse cx="60" cy="64" rx="46" ry="30" fill="none" stroke="url(#sv)" stroke-width="3" stroke-dasharray="5 3"/>`;
+  if(estilo==='halo')g+=halo(60,94,18,12);
+  g+=mini(cut,col,60,94,.3);
  }else{
   g=`<path d="M10 8 Q60 70 110 8" fill="none" stroke="url(#sv)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="60" cy="48" r="5" fill="none" stroke="url(#sv)" stroke-width="3"/>`;
   if(estilo==='halo')g+=halo(60,80,22,14);
@@ -332,8 +352,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- ESTADO ---------- */
 const PAGE=24;
-const STEPS=[['cor','Cor'],['pedra','Pedra'],['lap','Lapidação'],['tipo','Tipo de joia'],['base','Base'],['mm','Tamanho'],['fim','Resumo']];
-let S={step:0,cor:null,pedra:null,lap:null,tipo:null,base:null,mm:null,linha:'todas',vt:'anel',vl:'todas',vp:'todas',lim:PAGE,vlim:PAGE};
+const STEPS=[['cor','Cor'],['pedra','Pedra'],['lap','Lapidação'],['tipo','Tipo de joia'],['pub','Modelo'],['base','Base'],['mm','Tamanho'],['fim','Resumo']];
+const PUBS=[['fem','Feminino','♀'],['masc','Masculino','♂']];
+let S={step:0,cor:null,pedra:null,lap:null,tipo:null,pub:null,base:null,mm:null,linha:'todas',vt:'anel',vl:'todas',vp:'todas',vg:'todas',lim:PAGE,vlim:PAGE};
 const $=id=>document.getElementById(id);
 const cor=()=>CORES.find(c=>c.id===S.cor);
 const pedra=()=>S.cor&&PEDRAS[S.cor].find(p=>p[0]===S.pedra);
@@ -343,16 +364,18 @@ const ph=b=>{const [n,c,r]=b.s,rows=Math.ceil(Math.min(100,BASES.length-n*100)/1
 const lapNome=id=>(LAPS.find(l=>l[0]===id)||[])[1];
 const tipoNome=id=>(TIPOS.find(t=>t[0]===id)||[])[1];
 const gemCol=()=>{const p=pedra();return p?p[2]:(cor()?cor().c:'#e8eef5')};
-const KEYS=['cor','pedra','lap','tipo','base','mm'];
+const KEYS=['cor','pedra','lap','tipo','pub','base','mm'];
+const pubNome=id=>(PUBS.find(x=>x[0]===id)||[])[1];
+const okG=(b,p)=>!p||p==='todas'||b.g==='u'||(p==='fem'?b.g==='f':b.g==='m');
 const done=i=>S[KEYS[i]];
 const can=i=>i===0||STEPS.slice(0,i).every((_,k)=>done(k));
 const lapsOk=()=>{let l=LAPS.map(x=>x[0]);if(S.pedra&&CABO.includes(S.pedra))l=['cabochao'];const b=base();if(b)l=l.filter(x=>b.p.includes(x));return l};
-const basesOk=()=>BASES.filter(b=>has(b,S.tipo)&&(!S.lap||b.p.includes(S.lap))&&(S.linha==='todas'||b.l===S.linha));
+const basesOk=()=>BASES.filter(b=>has(b,S.tipo)&&okG(b,S.pub)&&(!S.lap||b.p.includes(S.lap))&&(S.linha==='todas'||b.l===S.linha));
 const fix=()=>{ // limpa escolhas que ficaram incompatíveis
  if(S.pedra&&!pedra())S.pedra=null;
  if(S.lap&&!lapsOk().includes(S.lap))S.lap=null;
  const b=base();
- if(b&&((S.tipo&&!has(b,S.tipo))||(S.lap&&!b.p.includes(S.lap)))){S.base=null;S.mm=null}
+ if(b&&((S.tipo&&!has(b,S.tipo))||(S.lap&&!b.p.includes(S.lap))||!okG(b,S.pub))){S.base=null;S.mm=null}
  if(S.mm&&(!base()||!mmOf(base()).includes(S.mm)))S.mm=null;
 };
 const mmOf=b=>b.mm.length?b.mm:['A confirmar'];
@@ -361,7 +384,7 @@ const save=()=>window.claude?.hot?.snapshot?.(()=>S);
 /* ---------- RENDER ---------- */
 const tag=l=>`<span class="tag${l==='Premium'?' p':''}">${l}</span>`;
 function steps(){
- $('steps').innerHTML=STEPS.map(([k,n],i)=>{const v=i<6&&done(i);const label=v?(k==='cor'?cor().nome:k==='lap'?lapNome(v):k==='tipo'?tipoNome(v):k==='base'?base().c:v):'';
+ $('steps').innerHTML=STEPS.map(([k,n],i)=>{const v=i<KEYS.length&&done(i);const label=v?(k==='cor'?cor().nome:k==='lap'?lapNome(v):k==='tipo'?tipoNome(v):k==='pub'?pubNome(v):k==='base'?base().c:v):'';
   return`<button role="tab" data-s="${i}" class="${i===S.step?'on':''} ${v?'done':''}" ${can(i)?'':'disabled'} aria-selected="${i===S.step}">${n}${label?`<small>${esc(label)}</small>`:''}</button>`}).join('');
 }
 function panel(){
@@ -377,11 +400,14 @@ function panel(){
   h=`<h3>Escolha a lapidação</h3><p class="hint">É o formato da pedra.${b?` Mostrando só as lapidações que a base ${esc(b.c)} aceita.`:''}${CABO.includes(S.pedra)?' Esta pedra é feita em cabochão (lisa e arredondada).':''}</p><div class="grid">`+
   LAPS.filter(l=>ok.includes(l[0])).map(l=>{const n=BASES.filter(b=>b.p.includes(l[0])).length;return`<button class="opt cut ${S.lap===l[0]?'sel':''}" data-lap="${l[0]}" ${n?'':'disabled'}>${gem(l[0],gemCol())}<b>${l[1]}</b><span>${n?n+' bases':'Sem base no momento'}</span></button>`}).join('')+'</div>'+(ok.length?'':'<div class="empty">A base escolhida não aceita a lapidação desta pedra. Volte e escolha outra pedra ou outra base.</div>');
  }else if(k==='tipo'){
-  h=`<h3>Anel, brinco ou pingente?</h3><p class="hint">Depois você escolhe o modelo da base em prata 925.</p><div class="grid">`+
+  h=`<h3>Qual tipo de joia?</h3><p class="hint">Depois você escolhe o modelo da base em prata 925.</p><div class="grid">`+
   TIPOS.map(t=>{const n=BASES.filter(b=>has(b,t[0])&&b.p.includes(S.lap)).length;return`<button class="opt ${S.tipo===t[0]?'sel':''}" data-tipo="${t[0]}" ${n?'':'disabled'}>${jewel(t[0],'solitario',S.lap,gemCol())}<b>${t[1]}</b><span>${n?n+' bases para '+lapNome(S.lap).toLowerCase():'Nenhuma base para esta lapidação'}</span></button>`}).join('')+'</div>';
+ }else if(k==='pub'){
+  h=`<h3>Modelo feminino ou masculino?</h3><p class="hint">Modelos unissex aparecem nas duas opções.</p><div class="grid">`+
+  PUBS.map(g=>{const n=BASES.filter(b=>has(b,S.tipo)&&b.p.includes(S.lap)&&okG(b,g[0])).length;return`<button class="opt ${S.pub===g[0]?'sel':''}" data-pub="${g[0]}" ${n?'':'disabled'}><span class="sym" aria-hidden="true">${g[2]}</span><b>${g[1]}</b><span>${n?n+(n>1?' bases':' base'):'Nenhum modelo '+g[1].toLowerCase()+' para esta lapidação'}</span></button>`}).join('')+'</div>';
  }else if(k==='base'){
   const list=basesOk();
-  h=`<h3>Escolha a base em prata 925</h3><p class="hint">${tipoNome(S.tipo)} para pedra ${lapNome(S.lap).toLowerCase()}. Filtre pela linha se quiser.</p>`+
+  h=`<h3>Escolha a base em prata 925</h3><p class="hint">${tipoNome(S.tipo)} ${pubNome(S.pub).toLowerCase()} para pedra ${lapNome(S.lap).toLowerCase()}. Filtre pela linha se quiser.</p>`+
   `<div class="filters">${['todas','Comum','Premium'].map(l=>`<button class="chip ${S.linha===l?'on':''}" data-linha="${l}">${l==='todas'?'Todas as linhas':'Linha '+l}</button>`).join('')}</div>`+
   (list.length?`<p class="hint">${list.length} bases</p><div class="grid bases">`+list.slice(0,S.lim).map(b=>baseCard(b,'pick')).join('')+'</div>'+(list.length>S.lim?`<div class="more"><button class="btn ghost" data-more>Ver mais ${Math.min(PAGE,list.length-S.lim)} bases</button></div>`:''):`<div class="empty">Nenhuma base ${S.linha!=='todas'?'da linha '+S.linha+' ':''}para esta combinação. Tente outra linha ou outra lapidação.</div>`);
  }else if(k==='mm'){
@@ -391,7 +417,7 @@ function panel(){
  }else{
   const b=base(),txt=pedido();
   h=`<div class="summary"><div class="pic">${ph(b)}</div><div><h3>Sua joia</h3><p class="hint">Confira e copie o pedido para enviar ao vendedor.</p>
-  <dl><dt>Cor</dt><dd>${cor().nome}</dd><dt>Pedra</dt><dd>${esc(S.pedra)}</dd><dt>Lapidação</dt><dd>${lapNome(S.lap)}</dd><dt>Joia</dt><dd>${tipoNome(S.tipo)}</dd><dt>Base</dt><dd>${esc(b.n)}, código ${esc(b.c)} ${tag(b.l)}</dd><dt>Tamanho</dt><dd>${esc(S.mm)}</dd><dt>Metal</dt><dd>Prata 925</dd><dt>Prazo</dt><dd>Depende da base e da disponibilidade da pedra</dd></dl>
+  <dl><dt>Cor</dt><dd>${cor().nome}</dd><dt>Pedra</dt><dd>${esc(S.pedra)}</dd><dt>Lapidação</dt><dd>${lapNome(S.lap)}</dd><dt>Joia</dt><dd>${tipoNome(S.tipo)}</dd><dt>Modelo</dt><dd>${pubNome(S.pub)}</dd><dt>Base</dt><dd>${esc(b.n)}, código ${esc(b.c)} ${tag(b.l)}</dd><dt>Tamanho</dt><dd>${esc(S.mm)}</dd><dt>Metal</dt><dd>Prata 925</dd><dt>Prazo</dt><dd>Depende da base e da disponibilidade da pedra</dd></dl>
   <textarea id="pedido" readonly aria-label="Texto do pedido">${esc(txt)}</textarea>
   <div class="nav2"><button class="btn ghost" data-reset>Começar de novo</button><button class="btn" data-copy>Copiar pedido</button></div>
   <p class="note" id="copied">O preço é informado pelo vendedor após as escolhas, pois depende da cotação e dos quilates da pedra. Pagamento somente via Pix.</p></div></div>`;
@@ -400,17 +426,22 @@ function panel(){
  $('panel').innerHTML=h;
 }
 function baseCard(b,mode){
- const pick=mode==='pick',el=pick?'button':'div';
- return`<${el} class="opt basecard ${S.base===b.id&&pick?'sel':''}" ${pick?`data-base="${b.id}"`:''}>
- <div class="pic">${ph(b)}</div>
+ const pick=mode==='pick',el=pick?'button':'div',lupa='<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5a1229" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></i>';
+ const card=`<${el} class="opt basecard ${S.base===b.id&&pick?'sel':''}" ${pick?`data-base="${b.id}"`:''}>
+ ${pick?`<div class="pic">${ph(b)}</div>`:`<button class="pic" data-zoom="${b.id}" aria-label="Ampliar a foto da base ${esc(b.c)}">${ph(b)}${lupa.replace('<i ','<i class="zi" ')}</button>`}
  <div class="row"><b>${esc(b.n)}</b>${tag(b.l)}</div>
  <span>Código ${esc(b.c)}</span>
  <span>Pedra: ${b.mm.length?b.mm.map(esc).join(', '):'tamanho a confirmar'}</span>
  ${pick?'':`<button class="btn" data-start="${b.id}">Usar esta base</button>`}
  </${el}>`;
+ return pick?`<div class="bw">${card}<button class="zb" data-zoom="${b.id}" aria-label="Ampliar a foto da base ${esc(b.c)}">${lupa}</button></div>`:card;
 }
+function zoom(id){const k=BASES.findIndex(x=>x.id===id),b=BASES[k];if(!b)return;const z=Math.floor(k/25),q=k%25,rows=Math.ceil(Math.min(25,BASES.length-z*25)/5);
+ const e=$('zsp');e.style.backgroundImage=`url(img/zoom/z${z}.jpg)`;e.style.backgroundSize=`500% ${rows*100}%`;e.style.backgroundPosition=`${(q%5)/4*100}% ${rows>1?Math.floor(q/5)/(rows-1)*100:0}%`;e.setAttribute('aria-label','Foto ampliada da base '+b.n);
+ $('zname').textContent=b.n;$('zcode').textContent='Código '+b.c+' · Linha '+b.l;$('zoom').showModal()}
 function pedido(){const b=base();return`Olá! Quero orçar esta joia:
 - Joia: ${tipoNome(S.tipo)}
+- Modelo: ${pubNome(S.pub)}
 - Base: ${b.n}, código ${b.c} (linha ${b.l})
 - Pedra: ${S.pedra} (cor ${cor().nome.toLowerCase()})
 - Lapidação: ${lapNome(S.lap)}
@@ -420,8 +451,8 @@ Pagamento via Pix.`}
 function vitrine(){
  $('cats').innerHTML=TIPOS.map(t=>`<button class="${S.vt===t[0]?'on':''}" data-vt="${t[0]}" id="${t[3]}">${jewel(t[0],'solitario','redonda','#e8eef5')}<div><b>${t[2]}</b><span>${BASES.filter(b=>has(b,t[0])).length} bases</span></div></button>`).join('');
  $('linhas').innerHTML=['todas','Comum','Premium'].map(l=>`<button class="chip ${S.vl===l?'on':''}" data-vl="${l}">${l==='todas'?'Todas as linhas':'Linha '+l}</button>`).join('')+
-  '<span class="sep"></span>'+[['todas','Todos os formatos'],...LAPS].filter(l=>l[0]==='todas'||BASES.some(b=>has(b,S.vt)&&b.p.includes(l[0]))).map(l=>`<button class="chip ${S.vp===l[0]?'on':''}" data-vp="${l[0]}">${l[1]}</button>`).join('');
- const list=BASES.filter(b=>has(b,S.vt)&&(S.vl==='todas'||b.l===S.vl)&&(S.vp==='todas'||b.p.includes(S.vp)));
+  '<span class="sep"></span>'+[['todas','Todos os modelos'],...PUBS].map(g=>`<button class="chip ${S.vg===g[0]?'on':''}" data-vg="${g[0]}">${g[1]}</button>`).join('')+'<span class="sep"></span>'+[['todas','Todos os formatos'],...LAPS].filter(l=>l[0]==='todas'||BASES.some(b=>has(b,S.vt)&&b.p.includes(l[0]))).map(l=>`<button class="chip ${S.vp===l[0]?'on':''}" data-vp="${l[0]}">${l[1]}</button>`).join('');
+ const list=BASES.filter(b=>has(b,S.vt)&&okG(b,S.vg)&&(S.vl==='todas'||b.l===S.vl)&&(S.vp==='todas'||b.p.includes(S.vp)));
  $('vcount').textContent=list.length+' bases';
  $('bases').innerHTML=list.slice(0,S.vlim).map(b=>baseCard(b,'show')).join('')||'<div class="empty">Nenhuma base com esses filtros.</div>';
  $('vmore').innerHTML=list.length>S.vlim?`<button class="btn ghost" data-vmore>Ver mais ${Math.min(PAGE,list.length-S.vlim)} bases</button>`:'';
@@ -433,29 +464,34 @@ const go=i=>{S.step=i;draw();$('montar').scrollIntoView({block:'start'})};
 /* ---------- EVENTOS ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+ if(d.zoom){zoom(d.zoom);return}
+ if(d.zclose!==undefined){$('zoom').close();return}
  if(d.s!==undefined){S.step=+d.s;draw();return}
  if(d.cor){if(S.cor!==d.cor){S.cor=d.cor;S.pedra=null}S.step=1;return draw()}
  if(d.pedra){S.pedra=d.pedra;S.step=2;return draw()}
- if(d.lap){S.lap=d.lap;S.step=S.tipo&&S.base?4:3;return draw()}
+ if(d.lap){S.lap=d.lap;S.step=S.tipo&&S.pub&&S.base?5:3;return draw()}
  if(d.tipo){if(S.tipo!==d.tipo){S.tipo=d.tipo;S.base=null;S.mm=null;S.lim=PAGE}S.step=4;return draw()}
+ if(d.pub){if(S.pub!==d.pub){S.pub=d.pub;S.lim=PAGE}S.step=5;return draw()}
  if(d.linha){S.linha=d.linha;S.lim=PAGE;return draw()}
  if(d.more!==undefined){S.lim+=PAGE;return draw()}
  if(d.vmore!==undefined){S.vlim+=PAGE;return vitrine()}
  if(d.vp){S.vp=d.vp;S.vlim=PAGE;return vitrine()}
- if(d.base){if(S.base!==d.base){S.base=d.base;S.mm=null}S.step=5;return draw()}
- if(d.mm){S.mm=d.mm;S.step=6;return draw()}
+ if(d.base){if(S.base!==d.base){S.base=d.base;S.mm=null}S.step=6;return draw()}
+ if(d.mm){S.mm=d.mm;S.step=7;return draw()}
  if(d.back!==undefined){S.step--;KEYS.slice(S.step).forEach(k=>S[k]=null);S.lim=PAGE;return draw()}
  if(d.next!==undefined){S.step++;return draw()}
  if(d.vt){S.vt=d.vt;S.vp='todas';S.vlim=PAGE;return vitrine()}
  if(d.vl){S.vl=d.vl;S.vlim=PAGE;return vitrine()}
- if(d.start){const b=BASES.find(x=>x.id===d.start);S.base=b.id;S.tipo=S.vt;S.mm=null;S.linha='todas';if(S.lap&&!b.p.includes(S.lap))S.lap=null;go(S.cor?(S.pedra?2:1):0);return}
+ if(d.vg){S.vg=d.vg;S.vlim=PAGE;return vitrine()}
+ if(d.start){const b=BASES.find(x=>x.id===d.start);S.base=b.id;S.tipo=S.vt;S.pub=S.vg!=='todas'?S.vg:(b.g==='m'?'masc':'fem');S.mm=null;S.linha='todas';if(S.lap&&!b.p.includes(S.lap))S.lap=null;go(S.cor?(S.pedra?2:1):0);return}
  if(d.reset!==undefined){KEYS.forEach(k=>S[k]=null);S.linha='todas';S.lim=PAGE;go(0);return}
  if(d.copy!==undefined){const ta=$('pedido');const ok=()=>{$('copied').textContent='Pedido copiado. Agora é só colar na conversa com o vendedor.'};
   (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(ok).catch(()=>{ta.focus();ta.select();$('copied').textContent='Texto selecionado. Use copiar no seu teclado ou celular.'})}
 });
-// atalhos do menu: #aneis, #brincos, #pingentes
+// atalhos do menu: #aneis, #brincos, #pingentes, #pulseiras
 const route=()=>{const t=TIPOS.find(x=>x[3]===location.hash.slice(1));if(t){S.vt=t[0];S.vp='todas';S.vlim=PAGE;vitrine();$('vitrine').scrollIntoView({block:'start'})}};
 addEventListener('hashchange',route);
+$('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
 addEventListener('claude:export',e=>e.detail.setRows('#bases',BASES.map(b=>({Base:b.n,'Código':b.c,Tipo:b.t.map(tipoNome).join(', '),Linha:b.l,'Lapidações':b.p.map(lapNome).join(', '),Tamanhos:b.mm.join(', ')}))));
 const start=async d=>{if(d&&d.step!==undefined)Object.assign(S,d);try{BASES=await fetch('data/bases.json').then(r=>r.json())}catch(e){$('panel').textContent='Não foi possível carregar as bases. Recarregue a página.';return}draw();route()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
