@@ -353,6 +353,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- ESTADO ---------- */
 const PAGE=24;
 const STEPS=[['cor','Cor'],['pedra','Pedra'],['lap','Lapidação'],['tipo','Tipo de joia'],['pub','Modelo'],['base','Base'],['mm','Tamanho'],['fim','Resumo']];
+const V='20261221b'; // muda a cada atualização para o navegador não usar arquivos antigos
 const PUBS=[['fem','Feminino','♀'],['masc','Masculino','♂']];
 let S={step:0,cor:null,pedra:null,lap:null,tipo:null,pub:null,base:null,mm:null,linha:'todas',vt:'anel',vl:'todas',vp:'todas',vg:'todas',lim:PAGE,vlim:PAGE};
 const $=id=>document.getElementById(id);
@@ -360,13 +361,13 @@ const cor=()=>CORES.find(c=>c.id===S.cor);
 const pedra=()=>S.cor&&PEDRAS[S.cor].find(p=>p[0]===S.pedra);
 const base=()=>BASES.find(b=>b.id===S.base);
 const has=(b,t)=>b.t.includes(t);
-const ph=b=>{const [n,c,r]=b.s,rows=Math.ceil(Math.min(100,BASES.length-n*100)/10);return`<div class="sp" role="img" aria-label="Foto da base ${esc(b.n)}" style="background-image:url(img/sprites/b${n}.jpg);background-size:1000% ${rows*100}%;background-position:${c/9*100}% ${rows>1?r/(rows-1)*100:0}%"></div>`};
+const ph=b=>{const [n,c,r]=b.s,rows=Math.ceil(Math.min(100,BASES.length-n*100)/10);return`<div class="sp" role="img" aria-label="Foto da base ${esc(b.n)}" style="background-image:url(img/sprites/b${n}.jpg?v=${V});background-size:1000% ${rows*100}%;background-position:${c/9*100}% ${rows>1?r/(rows-1)*100:0}%"></div>`};
 const lapNome=id=>(LAPS.find(l=>l[0]===id)||[])[1];
 const tipoNome=id=>(TIPOS.find(t=>t[0]===id)||[])[1];
 const gemCol=()=>{const p=pedra();return p?p[2]:(cor()?cor().c:'#e8eef5')};
 const KEYS=['cor','pedra','lap','tipo','pub','base','mm'];
 const pubNome=id=>(PUBS.find(x=>x[0]===id)||[])[1];
-const okG=(b,p)=>!p||p==='todas'||b.g==='u'||(p==='fem'?b.g==='f':b.g==='m');
+const okG=(b,p)=>!p||p==='todas'||!b.g||b.g==='u'||(p==='fem'?b.g==='f':b.g==='m');
 const done=i=>S[KEYS[i]];
 const can=i=>i===0||STEPS.slice(0,i).every((_,k)=>done(k));
 const lapsOk=()=>{let l=LAPS.map(x=>x[0]);if(S.pedra&&CABO.includes(S.pedra))l=['cabochao'];const b=base();if(b)l=l.filter(x=>b.p.includes(x));return l};
@@ -437,7 +438,7 @@ function baseCard(b,mode){
  return pick?`<div class="bw">${card}<button class="zb" data-zoom="${b.id}" aria-label="Ampliar a foto da base ${esc(b.c)}">${lupa}</button></div>`:card;
 }
 function zoom(id){const k=BASES.findIndex(x=>x.id===id),b=BASES[k];if(!b)return;const z=Math.floor(k/25),q=k%25,rows=Math.ceil(Math.min(25,BASES.length-z*25)/5);
- const e=$('zsp');e.style.backgroundImage=`url(img/zoom/z${z}.jpg)`;e.style.backgroundSize=`500% ${rows*100}%`;e.style.backgroundPosition=`${(q%5)/4*100}% ${rows>1?Math.floor(q/5)/(rows-1)*100:0}%`;e.setAttribute('aria-label','Foto ampliada da base '+b.n);
+ const e=$('zsp');e.style.backgroundImage=`url(img/zoom/z${z}.jpg?v=${V})`;e.style.backgroundSize=`500% ${rows*100}%`;e.style.backgroundPosition=`${(q%5)/4*100}% ${rows>1?Math.floor(q/5)/(rows-1)*100:0}%`;e.setAttribute('aria-label','Foto ampliada da base '+b.n);
  $('zname').textContent=b.n;$('zcode').textContent='Código '+b.c+' · Linha '+b.l;$('zoom').showModal()}
 function pedido(){const b=base();return`Olá! Quero orçar esta joia:
 - Joia: ${tipoNome(S.tipo)}
@@ -493,7 +494,7 @@ const route=()=>{const t=TIPOS.find(x=>x[3]===location.hash.slice(1));if(t){S.vt
 addEventListener('hashchange',route);
 $('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
 addEventListener('claude:export',e=>e.detail.setRows('#bases',BASES.map(b=>({Base:b.n,'Código':b.c,Tipo:b.t.map(tipoNome).join(', '),Linha:b.l,'Lapidações':b.p.map(lapNome).join(', '),Tamanhos:b.mm.join(', ')}))));
-const start=async d=>{if(d&&d.step!==undefined)Object.assign(S,d);try{BASES=await fetch('data/bases.json').then(r=>r.json())}catch(e){$('panel').textContent='Não foi possível carregar as bases. Recarregue a página.';return}draw();route()};
+const start=async d=>{if(d&&d.step!==undefined)Object.assign(S,d);try{BASES=await fetch('data/bases.json?v='+V,{cache:'no-cache'}).then(r=>r.json())}catch(e){$('panel').textContent='Não foi possível carregar as bases. Recarregue a página.';return}draw();route()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
