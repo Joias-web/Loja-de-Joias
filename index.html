@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de joias</title>
+<meta name="claude:search" content="Catálogo interativo de joias em prata 925 com pedra personalizada. O cliente escolhe a cor, a pedra (com fotos reais), a lapidação desenhada como pedra facetada, o tipo de joia (anel, brinco ou pingente), uma base em prata das linhas Comum ou Premium com foto e os tamanhos de pedra que ela aceita, e copia o pedido para enviar ao vendedor. Tem vitrine de bases filtrada por tipo, linha e formato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120a0e);--ink:light-dark(#1d1418,#f3ecef);--mute:light-dark(#6b5f64,#b8aab0);
+--wine:#5a1229;--wine2:light-dark(#8c1d40,#e0779a);--silver:light-dark(#eef0f3,#221a1e);--line:light-dark(#e3dde0,#3a2c33);
+--card:light-dark(#ffffff,#1a1015);--soft:light-dark(#f7f3f5,#1e1318)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;font-weight:600}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--wine2);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:10;background:var(--wine);color:#fff;display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
+nav.top b{font-family:"Cormorant Garamond",serif;font-size:22px;margin-right:auto;white-space:nowrap;padding-right:12px}
+nav.top a{flex:none;text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600;font-size:15px}
+nav.top a:hover{background:#ffffff22}
+nav.top a.go{background:#fff;color:var(--wine)}
+.hero{background:linear-gradient(160deg,#5a1229,#2a0812);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34em;margin-top:16px;color:#f2dde4}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.facts div{border-top:1px solid #ffffff44;padding-top:10px}
+.facts strong{display:block;font-family:"Cormorant Garamond",serif;font-size:24px}
+.facts span{font-size:14px;color:#e9cfd8}
+.hero svg{width:100%;height:auto;max-height:440px}
+.cta{display:inline-block;margin-top:26px;background:#fff;color:var(--wine);padding:14px 26px;border-radius:99px;font-weight:700;text-decoration:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:260px;order:-1}}
+
+/* builder */
+.builder{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.head p{color:var(--mute);max-width:40em}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.steps button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;min-height:44px;font-size:14px;font-weight:600;color:var(--mute)}
+.steps button.on{background:var(--wine2);border-color:var(--wine2);color:#fff}
+.steps button.done{color:var(--ink)}
+.steps button.done small{color:var(--wine2)}
+.steps button:disabled{opacity:.45;cursor:default}
+.steps small{font-weight:500;margin-left:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.panel h3{margin-bottom:4px}
+.panel .hint{color:var(--mute);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grid.bases{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.more{text-align:center;margin-top:18px}
+.sep{flex-basis:100%;height:0}
+.sp{width:100%;aspect-ratio:1;border-radius:8px;background-repeat:no-repeat;background-color:#fff}
+.basecard .btn{margin-top:auto}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--wine2);transform:translateY(-2px)}
+.opt.sel{border-color:var(--wine2);box-shadow:0 0 0 3px color-mix(in srgb,var(--wine2) 25%,transparent)}
+.opt svg{width:72px;height:72px}
+.opt.cut svg{width:100px;height:100px}
+.opt b{font-size:15px}
+.opt span{font-size:13px;color:var(--mute);line-height:1.35}
+.opt.stone{align-items:flex-start;text-align:left;flex-direction:row}
+.opt.stone svg{width:64px;height:64px;flex:none}
+.opt.stone img.ph{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none;background:var(--silver)}
+footer details{max-width:900px;margin:10px auto 0;text-align:left}footer summary{cursor:pointer;text-align:center}footer ul{columns:2 260px;padding-left:18px}
+.opt.stone div{display:flex;flex-direction:column;gap:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--silver);color:var(--mute)}
+.tag.p{background:var(--wine2);color:#fff}
+.basecard{text-align:left;align-items:stretch}
+.basecard .pic{background:var(--silver);border-radius:10px;overflow:hidden}
+.basecard .pic svg{width:120px;height:120px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sizes{display:flex;flex-wrap:wrap;gap:10px}
+.sizes .opt{min-width:92px}
+.sizes .opt b{font-size:22px;font-family:"Cormorant Garamond",serif}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:99px;padding:12px 22px;min-height:44px;font-weight:700;background:var(--wine2);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:600;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{padding:24px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
+.summary{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:start}
+.summary .pic{background:var(--silver);border-radius:16px;display:grid;place-items:center;padding:16px}
+.summary .pic svg{width:100%;max-width:200px;height:auto}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0}
+dt{color:var(--mute)}dd{margin:0;font-weight:600}
+@media(max-width:600px){.summary{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+textarea#pedido{width:100%;min-height:150px;margin-top:12px;font:15px/1.5 Manrope,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft);color:var(--ink)}
+
+/* vitrine */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.cats button{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;min-height:44px;text-align:left}
+.cats button svg{width:56px;height:56px;flex:none}
+.cats button b{font-family:"Cormorant Garamond",serif;font-size:24px;display:block}
+.cats button span{font-size:13px;color:var(--mute)}
+.cats button.on{border-color:var(--wine2);background:var(--soft)}
+@media(max-width:600px){.cats{grid-template-columns:1fr}}
+
+/* info */
+.info{background:var(--wine);color:#fff}
+.info .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px}
+.info .cols div{border-top:2px solid #ffffff55;padding-top:12px}
+.info h3{font-size:26px;margin-bottom:6px}
+.info p{color:#f0dbe2;font-size:15px}
+@media(max-width:900px){.info .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.info .cols{grid-template-columns:1fr}}
+footer{padding:20px max(5vw,16px);color:var(--mute);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Menu">
+  <b>Catálogo de joias</b>
+  <a href="#montar" class="go">Montar minha joia</a>
+  <a href="#aneis">Anéis</a>
+  <a href="#brincos">Brincos</a>
+  <a href="#pingentes">Pingentes</a>
+  <a href="#como-funciona">Como funciona</a>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Sua joia em prata 925, com a pedra do seu jeito</h1>
+      <p class="lead">Todas as nossas peças são feitas em prata 925 com uma pedra escolhida por você. Escolha a cor, a pedra, a lapidação, o modelo da base e o tamanho, e a gente monta a joia sob medida.</p>
+      <div class="facts">
+        <div><strong>Preço sob consulta</strong><span>Informado pelo vendedor depois das escolhas, conforme a cotação e os quilates da pedra.</span></div>
+        <div><strong>Pagamento via Pix</strong><span>No momento aceitamos somente Pix.</span></div>
+      </div>
+      <a href="#montar" class="cta">Começar a montar</a>
+    </div>
+    <svg viewBox="0 0 400 380" role="img" aria-label="Anel de prata com pedra oval rubi">
+      <defs>
+        <linearGradient id="hsil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ccd3"/><stop offset=".7" stop-color="#8d929c"/><stop offset="1" stop-color="#e9ebef"/></linearGradient>
+        <radialGradient id="hgem" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ff9fb4"/><stop offset=".35" stop-color="#d8164a"/><stop offset="1" stop-color="#5c0620"/></radialGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6d93" stop-opacity=".35"/><stop offset="1" stop-color="#ff6d93" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="140" r="150" fill="url(#glow)"/>
+      <ellipse cx="200" cy="350" rx="120" ry="14" fill="#000" opacity=".3"/>
+      <ellipse cx="200" cy="250" rx="118" ry="96" fill="none" stroke="url(#hsil)" stroke-width="22"/>
+      <ellipse cx="200" cy="250" rx="118" ry="96" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" transform="translate(-4 -5)"/>
+      <path d="M150 168 L162 120 M250 168 L238 120 M172 176 L180 122 M228 176 L220 122" stroke="url(#hsil)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M150 170 Q200 196 250 170 L240 156 Q200 176 160 156 Z" fill="url(#hsil)"/>
+      <ellipse cx="200" cy="108" rx="62" ry="80" fill="url(#hgem)"/>
+      <ellipse cx="200" cy="108" rx="34" ry="46" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+      <path d="M200 28 L200 62 M200 154 L200 188 M138 108 L166 108 M234 108 L262 108 M156 50 L176 72 M244 50 L224 72 M156 166 L176 144 M244 166 L224 144" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M176 66 Q186 56 200 58" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/>
+      <g fill="#fff"><path d="M300 60 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/><path d="M96 150 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" opacity=".7"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="builder band" id="montar">
+  <div class="wrap">
+    <div class="head">
+      <h2>Monte sua joia</h2>
+      <p>Seis passos rápidos. Ao voltar um passo, a escolha dele é desfeita para você escolher de novo.</p>
+      <button class="btn ghost" id="reset" data-reset hidden>Começar de novo</button>
+    </div>
+    <div class="steps" id="steps" role="tablist" aria-label="Passos"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="vitrine">
+  <div class="wrap">
+    <div class="head">
+      <h2>Vitrine de bases</h2>
+      <p>Quer ver só anéis? Escolha o tipo e a linha e veja apenas o que interessa. Gostou de uma base? Comece a montar a partir dela.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="filters" id="linhas"></div>
+    <p class="hint" id="vcount"></p>
+    <div class="grid bases" id="bases"></div>
+    <div class="more" id="vmore"></div>
+    <p class="note">As fotos das bases são do fornecedor. Os tamanhos indicam a medida da pedra que cada base aceita.</p>
+  </div>
+</section>
+
+<section class="info band" id="como-funciona">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="cols">
+      <div><h3>Prata 925</h3><p>Todas as bases são em prata 925. A pedra é escolhida por você e cravada na base que você escolher.</p></div>
+      <div><h3>Linhas Comum e Premium</h3><p>A linha Comum tem modelos clássicos e mais acessíveis. A linha Premium tem acabamento mais elaborado e modelos mais detalhados.</p></div>
+      <div><h3>Preço</h3><p>O valor é passado direto pelo vendedor depois das suas escolhas, porque depende da cotação da pedra no dia e do tamanho dela (quilates).</p></div>
+      <div><h3>Pagamento e prazo</h3><p>Pagamento somente via Pix. O prazo de produção depende da base escolhida e da disponibilidade da pedra desejada.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>Prata 925 com pedra personalizada. Preço informado pelo vendedor. Pagamento via Pix.<details><summary>Créditos das fotos das pedras</summary><p>Fotos ilustrativas do Wikimedia Commons e da loja GemSelect. A pedra da sua joia pode variar em tom e formato.</p><ul id="creditos"></ul></details></footer>
+
+<script>
+{
+/* ---------- DADOS ---------- */
+const CORES=[
+ {id:'vermelho',nome:'Vermelho',c:'#c8102e'},
+ {id:'laranja',nome:'Laranja',c:'#f06a1d'},
+ {id:'amarelo',nome:'Amarelo / dourado',c:'#f2b705'},
+ {id:'azul',nome:'Azul',c:'#1f5fd6'},
+ {id:'verde',nome:'Verde',c:'#14965a'},
+ {id:'rosa',nome:'Rosa',c:'#f06ba5'},
+ {id:'preto',nome:'Preto',c:'#26262b'},
+ {id:'roxo',nome:'Roxo',c:'#7b2fbf'},
+ {id:'marrom',nome:'Marrom',c:'#8a5a2b'},
+ {id:'branco',nome:'Branco',c:'#e8eef5'},
+ {id:'rainbow',nome:'Furta-cor / rainbow',c:'rainbow'}
+];
+// tom: cor exata da pedra (mostra a diferença claro/escuro dentro de cada cor)
+const PEDRAS={
+ vermelho:[['Rubi','Vermelho intenso, a pedra vermelha mais clássica','#b0062b'],['Granada','Vermelho profundo, puxado para o vinho','#7d0a1c'],['Espinélio vermelho','Vermelho vivo e brilhante','#d4153a'],['Turmalina rubelita','Vermelho rosado','#c2185b'],['Moissanite vermelho sangue','Cor aplicada (revestimento) · cód. WZ04','#c8101e'],['Moissanite vermelho romã','Cor aplicada (revestimento) · cód. WZ05','#9e1a1a']],
+ laranja:[['Granada mandarim','Laranja vivo (spessartita)','#f05a12'],['Safira padparadscha','Laranja rosado, rara','#f58a6e'],['Topázio imperial','Laranja dourado','#e8892a'],['Citrino Madeira','Laranja amarronzado','#c8601a']],
+ amarelo:[['Citrino','Amarelo dourado natural','#e9a90c'],['Safira amarela','Amarelo limão intenso','#f5c400'],['Heliodoro','Berilo amarelo esverdeado','#d9c22a'],['Moissanite amarelo-limão','Cor aplicada (revestimento) · cód. WZ01','#e8e070']],
+ azul:[['Safira','Azul escuro e profundo','#0d2d8c'],['Topázio London Blue','Azul escuro acinzentado','#1d4f73'],['Topázio Swiss Blue','Azul médio vivo','#2f8fd8'],['Topázio Sky Blue','Azul claro','#7cc4ee'],['Água-marinha','Azul bem claro, quase céu','#9fd6e8'],['Tanzanita','Azul violeta','#4b46b8'],['Iolita','Azul arroxeado suave','#5a5fb0'],['Espinélio azul','Azul cobalto','#1b3fa8'],['Moissanite azul-claro','Cor original · cód. YS06','#cfe6ee'],['Moissanite azul-mar','Cor aplicada (revestimento) · cód. FJ08','#2aa6c8'],['Moissanite azul royal','Cor original · cód. YS12','#24457a'],['Moissanite azul Klein','Cor aplicada (revestimento) · cód. WZ14','#8cc8d8'],['Moissanite azul-violeta','Cor aplicada (revestimento) · cód. FJ21','#5a4aa8']],
+ verde:[['Esmeralda','Verde intenso, a clássica','#0b7a45'],['Granada tsavorita','Verde vivo e brilhante','#13a04f'],['Peridoto','Verde oliva claro','#9bc13a'],['Turmalina verde','Verde garrafa','#2c6e49'],['Prasiolita','Ametista verde, verde bem claro','#b7d7a8'],['Moissanite verde','Cor original · cód. YS08','#3a7a3a'],['Moissanite verde-escuro','Cor original · cód. YS09','#1f4d22'],['Moissanite verde-esmeralda','Cor original · cód. YS07','#0f7a5a'],['Moissanite verde-azulado','Cor original · cód. YS10','#1f9a8a']],
+ rosa:[['Morganita','Rosa pêssego delicado','#f2b6a8'],['Quartzo rosa','Rosa claro leitoso','#f4bccb'],['Turmalina rosa','Rosa vivo','#e7559a'],['Safira rosa','Rosa intenso','#e23d8a'],['Topázio rosa','Rosa médio','#ee7fb3'],['Kunzita','Rosa lilás claro','#e8a8d6'],['Moissanite rosa','Cor aplicada (revestimento) · cód. FJ01','#e0559a']],
+ preto:[['Ônix','Preto opaco e uniforme','#151518'],['Espinélio negro','Preto com brilho espelhado','#22222a'],['Turmalina negra','Preto natural','#2a2a2e'],['Moissanite preta','Cor original · cód. YS13','#1e1e24']],
+ roxo:[['Ametista','Roxo clássico, do claro ao intenso','#7d3cb5'],['Granada rodolita','Roxo avermelhado','#8e1f5e'],['Espinélio lavanda','Lilás suave','#b79bd9'],['Moissanite roxa','Cor aplicada (revestimento) · cód. FJ20','#9c84d8']],
+ marrom:[['Quartzo fumê','Marrom acinzentado transparente','#6e5a4a'],['Topázio champanhe','Marrom claro dourado','#c39a6b'],['Andaluzita','Marrom esverdeado com reflexos alaranjados','#8a6a3a'],['Zircão marrom','Marrom com muito fogo','#7c4a22'],['Moissanite champanhe','Cor original · cód. YS02','#d9b46a']],
+ branco:[['Moissanite incolor','Brilho parecido com diamante · cód. YS01','#f4f8fc'],['Topázio branco','Incolor natural','#f0f4f8'],['Cristal de quartzo','Incolor natural','#e6edf3']],
+ rainbow:[['Moissanite rainbow','Cor aplicada (revestimento) · cód. WZ09','rainbow'],['Moissanite rainbow verde','Cor aplicada (revestimento) · cód. WZ11','rainbow'],['Opala','Jogo de cores, lapidação cabochão','opal'],['Pedra da lua','Reflexo azulado, lapidação cabochão','moon'],['Labradorita','Reflexos azul e verde, cabochão','lab']]
+};
+const FOTOS={"Rubi": ["rubi", "Wiener Edelstein Zentrum", "CC BY-SA 3.0", "Ruby heart 1.42cts.jpg"], "Granada": ["granada", "Didier Descouens", "CC BY-SA 4.0", "AlmandinInde.jpg"], "Turmalina rubelita": ["turmalina-rubelita", "James St. John", "CC BY 2.0", "Rubellite tourmaline 2.jpg"], "Granada mandarim": ["granada-mandarim", "James St. John", "CC BY 2.0", "Orange spessartine garnet 1.jpg"], "Safira padparadscha": ["safira-padparadscha", "Wiener Edelstein Zentrum", "CC BY-SA 3.0", "Sapphire padparaja cushion 2.28cts.jpg"], "Citrino Madeira": ["citrino-madeira", "Darla Sondrol", "CC0", "Citrine (GeoDIL number - 1785).jpg"], "Citrino": ["citrino", "Didier Descouens", "CC BY-SA 4.0", "Citrine taillee.jpg"], "Safira amarela": ["safira-amarela", "Jlhdalg (Wikipedia em espanhol)", "GPL", "SaphirJaune.jpg"], "Heliodoro": ["heliodoro", "DonGuennie", "CC BY-SA 4.0", "Heliodor-G-EmpireTheWorldOfGems.jpg"], "Safira": ["safira", "Wiener Edelstein Zentrum", "CC BY-SA 3.0", "Sapphire oval, untreated 2.25cts.jpg"], "Topázio Swiss Blue": ["topazio-swiss-blue", "LesFacettes", "CC BY-SA 3.0", "Geschliffener blauer Topas.jpg"], "Água-marinha": ["agua-marinha", "Darla Sondrol", "CC0", "Aquamarine (GeoDIL number - 2244).jpg"], "Tanzanita": ["tanzanita", "wela49", "CC BY-SA 3.0", "Tanzanite cut.jpg"], "Turmalina verde": ["turmalina-verde", "Vassil", "Domínio público", "Tourmalines taillées 21207 1.jpg"], "Quartzo rosa": ["quartzo-rosa", "Didier Descouens", "CC BY-SA 3.0", "Rosetaille.jpg"], "Safira rosa": ["safira-rosa", "Wiener Edelstein Zentrum", "CC BY-SA 3.0", "Sapphire pink oval 1.90cts.jpg"], "Kunzita": ["kunzita", "Sailko", "CC BY 3.0", "Spudomene varietà kunzite, da minas geiras, brasile.JPG"], "Ônix": ["onix", "W.carter", "CC BY 4.0", "Black oval onyx cabochons 1.jpg"], "Ametista": ["ametista", "James St. John", "CC BY 2.0", "Amethyst (faceted) 5.jpg"], "Granada rodolita": ["granada-rodolita", "Darla Sondrol", "CC0", "Rhodolite (GeoDIL number - 2752).jpg"], "Quartzo fumê": ["quartzo-fume", "Juppi66", "Domínio público", "Smoky quartz.jpg"], "Esmeralda": ["esmeralda", "irvin calicut", "CC BY-SA 3.0", "Cut emerald stones (2).jpg"], "Peridoto": ["peridoto", "Michelle Jo", "Domínio público", "Gemperidot.JPG"], "Cristal de quartzo": ["cristal-de-quartzo", "W.carter", "CC BY-SA 4.0", "Faceted rock crystal briolette 1.jpg"], "Opala": ["opala", "James St. John", "CC BY 2.0", "Precious opal (Coober Pedy Opal Field, South Australia).jpg"], "Pedra da lua": ["pedra-da-lua", "Wouter Hagens", "Domínio público", "Moonstone.JPG"], "Labradorita": ["labradorita", "Mauro Cateb", "CC BY-SA 4.0", "Labradorite cabochon - 1.jpg"], "Topázio London Blue": ["topazio-london-blue", "Michelle Jo", "CC BY 3.0", "London blue topaz.JPG"], "Espinélio vermelho": ["espinelio-vermelho", "Robert M. Lavinsky", "CC BY-SA 3.0", "Spinel-4jg41c.jpg"], "Topázio champanhe": ["topazio-champanhe", "Mauro Cateb", "CC BY-SA 4.0", "Champagne-colored topaz (cropped).jpg"], "Espinélio negro": ["espinelio-negro", "GemSelect", "foto de loja", "gemselect.com"], "Espinélio lavanda": ["espinelio-lavanda", "GemSelect", "foto de loja", "gemselect.com"], "Iolita": ["iolita", "GemSelect", "foto de loja", "gemselect.com"], "Granada tsavorita": ["granada-tsavorita", "GemSelect", "foto de loja", "gemselect.com"], "Morganita": ["morganita", "GemSelect", "foto de loja", "gemselect.com"], "Turmalina rosa": ["turmalina-rosa", "GemSelect", "foto de loja", "gemselect.com"], "Turmalina negra": ["turmalina-negra", "GemSelect", "foto de loja", "gemselect.com"], "Topázio imperial": ["topazio-imperial", "GemSelect", "foto de loja", "gemselect.com"], "Topázio rosa": ["topazio-rosa", "GemSelect", "foto de loja", "gemselect.com"], "Topázio branco": ["topazio-branco", "GemSelect", "foto de loja", "gemselect.com"], "Andaluzita": ["andaluzita", "acervo próprio", "foto enviada pelo vendedor", "-"], "Zircão marrom": ["zircao-marrom", "acervo próprio", "foto enviada pelo vendedor", "-"], "Prasiolita": ["prasiolita", "acervo próprio", "foto enviada pelo vendedor", "-"], "Espinélio azul": ["espinelio-azul", "acervo próprio", "foto enviada pelo vendedor", "-"], "Topázio Sky Blue": ["topazio-sky-blue", "acervo próprio", "foto enviada pelo vendedor", "-"], "Moissanite vermelho sangue": ["moissanite-wz04", "fornecedor", "foto do fornecedor", "-"], "Moissanite vermelho romã": ["moissanite-wz05", "fornecedor", "foto do fornecedor", "-"], "Moissanite amarelo-limão": ["moissanite-wz01", "fornecedor", "foto do fornecedor", "-"], "Moissanite azul-claro": ["moissanite-ys06", "fornecedor", "foto do fornecedor", "-"], "Moissanite azul-mar": ["moissanite-fj08", "fornecedor", "foto do fornecedor", "-"], "Moissanite azul royal": ["moissanite-ys12", "fornecedor", "foto do fornecedor", "-"], "Moissanite azul Klein": ["moissanite-wz14", "fornecedor", "foto do fornecedor", "-"], "Moissanite azul-violeta": ["moissanite-fj21", "fornecedor", "foto do fornecedor", "-"], "Moissanite verde": ["moissanite-ys08", "fornecedor", "foto do fornecedor", "-"], "Moissanite verde-escuro": ["moissanite-ys09", "fornecedor", "foto do fornecedor", "-"], "Moissanite verde-esmeralda": ["moissanite-ys07", "fornecedor", "foto do fornecedor", "-"], "Moissanite verde-azulado": ["moissanite-ys10", "fornecedor", "foto do fornecedor", "-"], "Moissanite rosa": ["moissanite-fj01", "fornecedor", "foto do fornecedor", "-"], "Moissanite preta": ["moissanite-ys13", "fornecedor", "foto do fornecedor", "-"], "Moissanite roxa": ["moissanite-fj20", "fornecedor", "foto do fornecedor", "-"], "Moissanite champanhe": ["moissanite-ys02", "fornecedor", "foto do fornecedor", "-"], "Moissanite incolor": ["moissanite-ys01", "fornecedor", "foto do fornecedor", "-"], "Moissanite rainbow": ["moissanite-wz09", "fornecedor", "foto do fornecedor", "-"], "Moissanite rainbow verde": ["moissanite-wz11", "fornecedor", "foto do fornecedor", "-"]};
+const CABO=['Opala','Pedra da lua','Labradorita'];
+const LAPS=[
+ ['redonda','Redonda (brilhante)'],['oval','Oval'],['navete','Marquise (navete)'],['gota','Pera (gota)'],['esmeralda','Esmeralda'],['princesa','Princess'],
+ ['almofada','Cushion (almofada)'],['coracao','Coração'],['trilhao','Trillion (triângulo)'],['baguete','Baguete'],['cabochao','Cabochão']
+];
+const TIPOS=[['anel','Anel','Anéis','aneis'],['brinco','Brinco','Brincos','brincos'],['pingente','Pingente','Pingentes','pingentes']];
+let BASES=[]; // carregado de data/bases.json
+
+/* ---------- DESENHOS ---------- */
+const SH={
+ redonda:'M50 10A40 40 0 1 1 49.99 10Z',
+ oval:'M50 8A30 42 0 1 1 49.99 8Z',
+ navete:'M50 6Q86 50 50 94Q14 50 50 6Z',
+ gota:'M50 8C62 26 80 44 80 64A30 30 0 0 1 20 64C20 44 38 26 50 8Z',
+ coracao:'M50 88C20 66 8 50 8 34A20 20 0 0 1 50 26A20 20 0 0 1 92 34C92 50 80 66 50 88Z',
+ princesa:'M14 14H86V86H14Z',
+ almofada:'M30 14H70Q86 14 86 30V70Q86 86 70 86H30Q14 86 14 70V30Q14 14 30 14Z',
+ trilhao:'M50 12Q72 46 90 84Q50 76 10 84Q28 46 50 12Z',
+ cabochao:'M50 8A32 42 0 1 1 49.99 8Z',
+ esmeralda:'M32 10H68L80 22V78L68 90H32L20 78V22Z',
+ baguete:'M30 8H70V92H30Z'
+};
+const STEP={esmeralda:[[32,10],[68,10],[80,22],[80,78],[68,90],[32,90],[20,78],[20,22]],baguete:[[30,8],[70,8],[70,92],[30,92]]};
+let gid=0,PATH=null;const FAC={};
+const samp=(d,n)=>{if(!PATH){const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('style','position:absolute;width:0;height:0;overflow:hidden');PATH=document.createElementNS(NS,'path');s.appendChild(PATH);document.body.appendChild(s)}
+ PATH.setAttribute('d',d);const L=PATH.getTotalLength();return Array.from({length:n},(_,i)=>{const p=PATH.getPointAtLength(L*i/n);return[p.x,p.y]})};
+const cen=a=>[a.reduce((s,p)=>s+p[0],0)/a.length,a.reduce((s,p)=>s+p[1],0)/a.length];
+// faceta: cor clara ou escura conforme a luz vindo do alto à esquerda
+const hsh=k=>{const x=Math.sin(k*12.9898+4.1)*43758.5453;return(x-Math.floor(x))*2-1};
+const poly=(pts,fill,op)=>`<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z" fill="${fill}" fill-opacity="${op.toFixed(2)}" stroke="var(--fs,#fff)" stroke-opacity=".55" stroke-width=".5"/>`;
+// faceta: clara ou escura conforme a luz (alto à esquerda) + reflexo aleatório fixo
+const facet=(pts,c,k)=>{const m=cen(pts),dx=m[0]-c[0],dy=m[1]-c[1],d=Math.hypot(dx,dy)||1;let v=.55*(-dx-dy)/(d*1.414)+.6*hsh(k);v=Math.max(-1,Math.min(1,v));
+ return v>0?poly(pts,'#fff',.05+.6*v):poly(pts,'#000',.05+.55*-v)};
+const tablePat=(T,c)=>{let o='';const K=T.length,mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ for(let k=0;k<K;k++){const a=T[k],b=T[(k+1)%K],m=mid(a,b);o+=poly([c,a,m],k%2?'#000':'#fff',k%2?.38:.22)+poly([c,m,b],k%2?'#fff':'#000',k%2?.3:.3)}
+ const S=T.map(p=>[c[0]+(p[0]-c[0])*.32,c[1]+(p[1]-c[1])*.32]);return o+poly(S,'#fff',.28)};
+const facets=cut=>{
+ if(FAC[cut]!==undefined)return FAC[cut];
+ let out='',lines='';
+ if(cut==='cabochao')return FAC[cut]='<ellipse cx="50" cy="50" rx="24" ry="33" fill="#fff" fill-opacity=".12"/><ellipse cx="41" cy="30" rx="11" ry="8" fill="#fff" opacity=".7" transform="rotate(-25 41 30)"/><path d="M28 70 Q50 88 72 70" stroke="#000" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/>';
+ if(STEP[cut]){
+  const V=STEP[cut],c=cen(V),R=[1,.84,.68,.52].map(f=>V.map(p=>[c[0]+(p[0]-c[0])*f,c[1]+(p[1]-c[1])*f]));let k=0;
+  for(let r=0;r<3;r++)for(let e=0;e<V.length;e++){const e1=(e+1)%V.length,q=[R[r][e],R[r][e1],R[r+1][e1],R[r+1][e]];out+=(e+r)%2?poly(q,'#000',.18+.12*r):facet(q,c,k);k++}
+  out+=poly(R[3],'#fff',.18)+R[3].map((p,i)=>poly([c,p,R[3][(i+1)%R[3].length]],i%2?'#000':'#fff',i%2?.22:.12)).join('');
+  lines=R.map(q=>`M${q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}Z`).join('')+V.map((p,i)=>`M${p.join(' ')}L${R[3][i][0].toFixed(1)} ${R[3][i][1].toFixed(1)}`).join('');
+ }else{
+  const N=cut==='trilhao'?18:16,O=samp(SH[cut],N),c=cen(O),sc=(p,f)=>[c[0]+(p[0]-c[0])*f,c[1]+(p[1]-c[1])*f],K=N/2;
+  const T=Array.from({length:K},(_,k)=>sc(O[2*k],.5)),M=O.map((p,i)=>sc(p,.74));
+  for(let k=0;k<K;k++){const i=2*k,T0=T[k],T1=T[(k+1)%K],Mo=M[(i+1)%N],Mp=M[(i-1+N)%N];
+   out+=facet([T0,T1,Mo],c,k+1)+facet([T0,Mp,O[i],Mo],c,k)+facet([Mo,O[i],O[i+1]],c,k+2)+facet([Mo,O[i+1],O[(i+2)%N]],c,k+3)}
+  out+=tablePat(T,c);
+ }
+ return FAC[cut]=out+(lines?`<path d="${lines}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/>`:'');
+};
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.round(a<0?v*(1+a):v+(255-v)*a);return'#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')};
+const fillDef=(col,id)=>{
+ if(col==='rainbow')return`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f8f"/><stop offset=".25" stop-color="#ffc83d"/><stop offset=".5" stop-color="#3ddc97"/><stop offset=".75" stop-color="#3d8bff"/><stop offset="1" stop-color="#b04dff"/></linearGradient>`;
+ if(col==='opal')return`<radialGradient id="${id}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#c9f2ff"/><stop offset=".55" stop-color="#ffd1ec"/><stop offset=".8" stop-color="#b6f5c9"/><stop offset="1" stop-color="#9fb7e8"/></radialGradient>`;
+ if(col==='moon')return`<radialGradient id="${id}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e3ecf5"/><stop offset=".8" stop-color="#9fc3ef"/><stop offset="1" stop-color="#c9d3de"/></radialGradient>`;
+ if(col==='lab')return`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4550"/><stop offset=".4" stop-color="#2f7fbf"/><stop offset=".65" stop-color="#4fbf8f"/><stop offset="1" stop-color="#2b3138"/></linearGradient>`;
+ return`<radialGradient id="${id}" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${shade(col,.45)}"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${shade(col,-.45)}"/></radialGradient>`;
+};
+const gemG=(cut,col)=>{
+ cut=SH[cut]?cut:'redonda';const id='g'+(++gid),cid='c'+gid,light=/^#[ef][0-9a-f][ef]/.test(col);
+ return`<defs>${fillDef(light?'#c4ccd5':col,id)}<clipPath id="${cid}"><path d="${SH[cut]}"/></clipPath></defs><path d="${SH[cut]}" fill="url(#${id})"/><g clip-path="url(#${cid})" style="--fs:${light?'#6f7984':'#fff'}">${facets(cut)}</g><path d="${SH[cut]}" fill="none" stroke="${light?'#8e97a2':'#000'}" stroke-opacity="${light?1:.35}" stroke-width="1.2"/>`;
+};
+const gem=(cut,col)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${gemG(cut,col)}</svg>`;
+const SIL='<defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bec7"/><stop offset="1" stop-color="#7f8590"/></linearGradient></defs>';
+const mini=(cut,col,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-50 -50)">${gemG(cut,col)}</g>`;
+const halo=(x,y,r,n)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return`<circle cx="${(x+Math.cos(a)*r).toFixed(1)}" cy="${(y+Math.sin(a)*r).toFixed(1)}" r="3.2" fill="#f4f8fc" stroke="#9aa3ad" stroke-width=".8"/>`}).join('');
+const jewel=(tipo,estilo,cut,col)=>{
+ cut=cut||'redonda';col=col||'#e8eef5';
+ let g='';
+ if(tipo==='anel'){
+  g=`<ellipse cx="60" cy="78" rx="38" ry="30" fill="none" stroke="url(#sv)" stroke-width="7"/>`;
+  if(estilo==='halo')g+=halo(60,36,22,14);
+  if(estilo==='trilogia')g+=mini(cut,col,36,42,.2)+mini(cut,col,84,42,.2);
+  g+=`<path d="M48 50 L52 40 M72 50 L68 40" stroke="url(#sv)" stroke-width="3" stroke-linecap="round"/>`+mini(cut,col,60,34,.34);
+ }else if(tipo==='brinco'){
+  [36,84].forEach(x=>{
+   if(estilo==='solitario'&&cut!=='cabochao')g+=`<path d="M${x} 20 v14" stroke="url(#sv)" stroke-width="2.5"/>`;
+   if(estilo==='halo')g+=halo(x,58,18,12);
+   if(estilo==='trilogia')g+=mini(cut,col,x,34,.13)+mini(cut,col,x,52,.13)+mini(cut,col,x,70,.13);
+   else g+=`<circle cx="${x}" cy="30" r="4" fill="url(#sv)"/>`+mini(cut,col,x,58,.28);
+  });
+ }else{
+  g=`<path d="M10 8 Q60 70 110 8" fill="none" stroke="url(#sv)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="60" cy="48" r="5" fill="none" stroke="url(#sv)" stroke-width="3"/>`;
+  if(estilo==='halo')g+=halo(60,80,22,14);
+  if(estilo==='trilogia')g+=mini(cut,col,60,62,.14)+mini(cut,col,60,80,.18)+mini(cut,col,60,100,.14);
+  else g+=mini(cut,col,60,80,.36);
+ }
+ return`<svg viewBox="0 0 120 120" aria-hidden="true">${SIL}${g}</svg>`;
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- ESTADO ---------- */
+const PAGE=24;
+const STEPS=[['cor','Cor'],['pedra','Pedra'],['lap','Lapidação'],['tipo','Tipo de joia'],['base','Base'],['mm','Tamanho'],['fim','Resumo']];
+let S={step:0,cor:null,pedra:null,lap:null,tipo:null,base:null,mm:null,linha:'todas',vt:'anel',vl:'todas',vp:'todas',lim:PAGE,vlim:PAGE};
+const $=id=>document.getElementById(id);
+const cor=()=>CORES.find(c=>c.id===S.cor);
+const pedra=()=>S.cor&&PEDRAS[S.cor].find(p=>p[0]===S.pedra);
+const base=()=>BASES.find(b=>b.id===S.base);
+const has=(b,t)=>b.t.includes(t);
+const ph=b=>{const [n,c,r]=b.s,rows=Math.ceil(Math.min(100,BASES.length-n*100)/10);return`<div class="sp" role="img" aria-label="Foto da base ${esc(b.n)}" style="background-image:url(img/sprites/b${n}.jpg);background-size:1000% ${rows*100}%;background-position:${c/9*100}% ${rows>1?r/(rows-1)*100:0}%"></div>`};
+const lapNome=id=>(LAPS.find(l=>l[0]===id)||[])[1];
+const tipoNome=id=>(TIPOS.find(t=>t[0]===id)||[])[1];
+const gemCol=()=>{const p=pedra();return p?p[2]:(cor()?cor().c:'#e8eef5')};
+const KEYS=['cor','pedra','lap','tipo','base','mm'];
+const done=i=>S[KEYS[i]];
+const can=i=>i===0||STEPS.slice(0,i).every((_,k)=>done(k));
+const lapsOk=()=>{let l=LAPS.map(x=>x[0]);if(S.pedra&&CABO.includes(S.pedra))l=['cabochao'];const b=base();if(b)l=l.filter(x=>b.p.includes(x));return l};
+const basesOk=()=>BASES.filter(b=>has(b,S.tipo)&&(!S.lap||b.p.includes(S.lap))&&(S.linha==='todas'||b.l===S.linha));
+const fix=()=>{ // limpa escolhas que ficaram incompatíveis
+ if(S.pedra&&!pedra())S.pedra=null;
+ if(S.lap&&!lapsOk().includes(S.lap))S.lap=null;
+ const b=base();
+ if(b&&((S.tipo&&!has(b,S.tipo))||(S.lap&&!b.p.includes(S.lap)))){S.base=null;S.mm=null}
+ if(S.mm&&(!base()||!mmOf(base()).includes(S.mm)))S.mm=null;
+};
+const mmOf=b=>b.mm.length?b.mm:['A confirmar'];
+const save=()=>window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- RENDER ---------- */
+const tag=l=>`<span class="tag${l==='Premium'?' p':''}">${l}</span>`;
+function steps(){
+ $('steps').innerHTML=STEPS.map(([k,n],i)=>{const v=i<6&&done(i);const label=v?(k==='cor'?cor().nome:k==='lap'?lapNome(v):k==='tipo'?tipoNome(v):k==='base'?base().c:v):'';
+  return`<button role="tab" data-s="${i}" class="${i===S.step?'on':''} ${v?'done':''}" ${can(i)?'':'disabled'} aria-selected="${i===S.step}">${n}${label?`<small>${esc(label)}</small>`:''}</button>`}).join('');
+}
+function panel(){
+ const k=STEPS[S.step][0];let h='';
+ if(k==='cor'){
+  h=`<h3>Qual cor de pedra você quer?</h3><p class="hint">Escolha só a cor. Na próxima etapa você vê todas as pedras dessa cor, das mais claras às mais escuras.</p><div class="grid">`+
+  CORES.map(c=>`<button class="opt ${S.cor===c.id?'sel':''}" data-cor="${c.id}">${gem('redonda',c.c)}<b>${c.nome}</b><span>${PEDRAS[c.id].length} pedras</span></button>`).join('')+'</div>';
+ }else if(k==='pedra'){
+  h=`<h3>Pedras na cor ${cor().nome.toLowerCase()}</h3><p class="hint">Cada pedra tem seu tom. Veja a cor de cada uma e escolha a sua.</p><div class="grid wide">`+
+  PEDRAS[S.cor].map(p=>`<button class="opt stone ${S.pedra===p[0]?'sel':''}" data-pedra="${esc(p[0])}">${FOTOS[p[0]]?`<img class="ph" src="img/pedras/${FOTOS[p[0]][0]}.jpg" alt="Foto de ${esc(p[0])}" loading="lazy">`:gem(CABO.includes(p[0])?'cabochao':'oval',p[2])}<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div></button>`).join('')+'</div>';
+ }else if(k==='lap'){
+  const ok=lapsOk(),b=base();
+  h=`<h3>Escolha a lapidação</h3><p class="hint">É o formato da pedra.${b?` Mostrando só as lapidações que a base ${esc(b.c)} aceita.`:''}${CABO.includes(S.pedra)?' Esta pedra é feita em cabochão (lisa e arredondada).':''}</p><div class="grid">`+
+  LAPS.filter(l=>ok.includes(l[0])).map(l=>{const n=BASES.filter(b=>b.p.includes(l[0])).length;return`<button class="opt cut ${S.lap===l[0]?'sel':''}" data-lap="${l[0]}" ${n?'':'disabled'}>${gem(l[0],gemCol())}<b>${l[1]}</b><span>${n?n+' bases':'Sem base no momento'}</span></button>`}).join('')+'</div>'+(ok.length?'':'<div class="empty">A base escolhida não aceita a lapidação desta pedra. Volte e escolha outra pedra ou outra base.</div>');
+ }else if(k==='tipo'){
+  h=`<h3>Anel, brinco ou pingente?</h3><p class="hint">Depois você escolhe o modelo da base em prata 925.</p><div class="grid">`+
+  TIPOS.map(t=>{const n=BASES.filter(b=>has(b,t[0])&&b.p.includes(S.lap)).length;return`<button class="opt ${S.tipo===t[0]?'sel':''}" data-tipo="${t[0]}" ${n?'':'disabled'}>${jewel(t[0],'solitario',S.lap,gemCol())}<b>${t[1]}</b><span>${n?n+' bases para '+lapNome(S.lap).toLowerCase():'Nenhuma base para esta lapidação'}</span></button>`}).join('')+'</div>';
+ }else if(k==='base'){
+  const list=basesOk();
+  h=`<h3>Escolha a base em prata 925</h3><p class="hint">${tipoNome(S.tipo)} para pedra ${lapNome(S.lap).toLowerCase()}. Filtre pela linha se quiser.</p>`+
+  `<div class="filters">${['todas','Comum','Premium'].map(l=>`<button class="chip ${S.linha===l?'on':''}" data-linha="${l}">${l==='todas'?'Todas as linhas':'Linha '+l}</button>`).join('')}</div>`+
+  (list.length?`<p class="hint">${list.length} bases</p><div class="grid bases">`+list.slice(0,S.lim).map(b=>baseCard(b,'pick')).join('')+'</div>'+(list.length>S.lim?`<div class="more"><button class="btn ghost" data-more>Ver mais ${Math.min(PAGE,list.length-S.lim)} bases</button></div>`:''):`<div class="empty">Nenhuma base ${S.linha!=='todas'?'da linha '+S.linha+' ':''}para esta combinação. Tente outra linha ou outra lapidação.</div>`);
+ }else if(k==='mm'){
+  const b=base();
+  h=`<h3>Tamanho da pedra</h3><p class="hint">Estes são os tamanhos de pedra que a base ${esc(b.c)} aceita.${b.mm.length?'':' Esta base não informa os tamanhos, o vendedor confirma com você.'} Quanto maior a pedra, mais quilates e maior o valor.</p><div class="sizes">`+
+  mmOf(b).map((m,i)=>`<button class="opt ${S.mm===m?'sel':''}" data-mm="${esc(m)}"><svg viewBox="0 0 100 100" style="width:${34+i*9}px;height:${34+i*9}px" aria-hidden="true">${gemG(S.lap,gemCol())}</svg><b>${esc(m)}</b></button>`).join('')+'</div>';
+ }else{
+  const b=base(),txt=pedido();
+  h=`<div class="summary"><div class="pic">${ph(b)}</div><div><h3>Sua joia</h3><p class="hint">Confira e copie o pedido para enviar ao vendedor.</p>
+  <dl><dt>Cor</dt><dd>${cor().nome}</dd><dt>Pedra</dt><dd>${esc(S.pedra)}</dd><dt>Lapidação</dt><dd>${lapNome(S.lap)}</dd><dt>Joia</dt><dd>${tipoNome(S.tipo)}</dd><dt>Base</dt><dd>${esc(b.n)}, código ${esc(b.c)} ${tag(b.l)}</dd><dt>Tamanho</dt><dd>${esc(S.mm)}</dd><dt>Metal</dt><dd>Prata 925</dd><dt>Prazo</dt><dd>Depende da base e da disponibilidade da pedra</dd></dl>
+  <textarea id="pedido" readonly aria-label="Texto do pedido">${esc(txt)}</textarea>
+  <div class="nav2"><button class="btn ghost" data-reset>Começar de novo</button><button class="btn" data-copy>Copiar pedido</button></div>
+  <p class="note" id="copied">O preço é informado pelo vendedor após as escolhas, pois depende da cotação e dos quilates da pedra. Pagamento somente via Pix.</p></div></div>`;
+ }
+ if(k!=='fim')h+=`<div class="nav2"><button class="btn ghost" data-back ${S.step?'':'disabled'}>Voltar</button><button class="btn" data-next ${done(S.step)?'':'disabled'}>Continuar</button></div>`;
+ $('panel').innerHTML=h;
+}
+function baseCard(b,mode){
+ const pick=mode==='pick',el=pick?'button':'div';
+ return`<${el} class="opt basecard ${S.base===b.id&&pick?'sel':''}" ${pick?`data-base="${b.id}"`:''}>
+ <div class="pic">${ph(b)}</div>
+ <div class="row"><b>${esc(b.n)}</b>${tag(b.l)}</div>
+ <span>Código ${esc(b.c)}</span>
+ <span>Pedra: ${b.mm.length?b.mm.map(esc).join(', '):'tamanho a confirmar'}</span>
+ ${pick?'':`<button class="btn" data-start="${b.id}">Usar esta base</button>`}
+ </${el}>`;
+}
+function pedido(){const b=base();return`Olá! Quero orçar esta joia:
+- Joia: ${tipoNome(S.tipo)}
+- Base: ${b.n}, código ${b.c} (linha ${b.l})
+- Pedra: ${S.pedra} (cor ${cor().nome.toLowerCase()})
+- Lapidação: ${lapNome(S.lap)}
+- Tamanho da pedra: ${S.mm}
+- Metal: prata 925
+Pagamento via Pix.`}
+function vitrine(){
+ $('cats').innerHTML=TIPOS.map(t=>`<button class="${S.vt===t[0]?'on':''}" data-vt="${t[0]}" id="${t[3]}">${jewel(t[0],'solitario','redonda','#e8eef5')}<div><b>${t[2]}</b><span>${BASES.filter(b=>has(b,t[0])).length} bases</span></div></button>`).join('');
+ $('linhas').innerHTML=['todas','Comum','Premium'].map(l=>`<button class="chip ${S.vl===l?'on':''}" data-vl="${l}">${l==='todas'?'Todas as linhas':'Linha '+l}</button>`).join('')+
+  '<span class="sep"></span>'+[['todas','Todos os formatos'],...LAPS].filter(l=>l[0]==='todas'||BASES.some(b=>has(b,S.vt)&&b.p.includes(l[0]))).map(l=>`<button class="chip ${S.vp===l[0]?'on':''}" data-vp="${l[0]}">${l[1]}</button>`).join('');
+ const list=BASES.filter(b=>has(b,S.vt)&&(S.vl==='todas'||b.l===S.vl)&&(S.vp==='todas'||b.p.includes(S.vp)));
+ $('vcount').textContent=list.length+' bases';
+ $('bases').innerHTML=list.slice(0,S.vlim).map(b=>baseCard(b,'show')).join('')||'<div class="empty">Nenhuma base com esses filtros.</div>';
+ $('vmore').innerHTML=list.length>S.vlim?`<button class="btn ghost" data-vmore>Ver mais ${Math.min(PAGE,list.length-S.vlim)} bases</button>`:'';
+}
+$('creditos').innerHTML=Object.entries(FOTOS).map(([k,f])=>(f[3]==='-'?`<li>${esc(k)}: foto do vendedor/fornecedor</li>`:`<li>${esc(k)}: ${esc(f[3])}, por ${esc(f[1])}, ${esc(f[2])}</li>`)).join('');
+const draw=()=>{fix();steps();panel();vitrine();$('reset').hidden=!KEYS.some(k=>S[k]);save()};
+const go=i=>{S.step=i;draw();$('montar').scrollIntoView({block:'start'})};
+
+/* ---------- EVENTOS ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+ if(d.s!==undefined){S.step=+d.s;draw();return}
+ if(d.cor){if(S.cor!==d.cor){S.cor=d.cor;S.pedra=null}S.step=1;return draw()}
+ if(d.pedra){S.pedra=d.pedra;S.step=2;return draw()}
+ if(d.lap){S.lap=d.lap;S.step=S.tipo&&S.base?4:3;return draw()}
+ if(d.tipo){if(S.tipo!==d.tipo){S.tipo=d.tipo;S.base=null;S.mm=null;S.lim=PAGE}S.step=4;return draw()}
+ if(d.linha){S.linha=d.linha;S.lim=PAGE;return draw()}
+ if(d.more!==undefined){S.lim+=PAGE;return draw()}
+ if(d.vmore!==undefined){S.vlim+=PAGE;return vitrine()}
+ if(d.vp){S.vp=d.vp;S.vlim=PAGE;return vitrine()}
+ if(d.base){if(S.base!==d.base){S.base=d.base;S.mm=null}S.step=5;return draw()}
+ if(d.mm){S.mm=d.mm;S.step=6;return draw()}
+ if(d.back!==undefined){S.step--;KEYS.slice(S.step).forEach(k=>S[k]=null);S.lim=PAGE;return draw()}
+ if(d.next!==undefined){S.step++;return draw()}
+ if(d.vt){S.vt=d.vt;S.vp='todas';S.vlim=PAGE;return vitrine()}
+ if(d.vl){S.vl=d.vl;S.vlim=PAGE;return vitrine()}
+ if(d.start){const b=BASES.find(x=>x.id===d.start);S.base=b.id;S.tipo=S.vt;S.mm=null;S.linha='todas';if(S.lap&&!b.p.includes(S.lap))S.lap=null;go(S.cor?(S.pedra?2:1):0);return}
+ if(d.reset!==undefined){KEYS.forEach(k=>S[k]=null);S.linha='todas';S.lim=PAGE;go(0);return}
+ if(d.copy!==undefined){const ta=$('pedido');const ok=()=>{$('copied').textContent='Pedido copiado. Agora é só colar na conversa com o vendedor.'};
+  (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(ok).catch(()=>{ta.focus();ta.select();$('copied').textContent='Texto selecionado. Use copiar no seu teclado ou celular.'})}
+});
+// atalhos do menu: #aneis, #brincos, #pingentes
+const route=()=>{const t=TIPOS.find(x=>x[3]===location.hash.slice(1));if(t){S.vt=t[0];S.vp='todas';S.vlim=PAGE;vitrine();$('vitrine').scrollIntoView({block:'start'})}};
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#bases',BASES.map(b=>({Base:b.n,'Código':b.c,Tipo:b.t.map(tipoNome).join(', '),Linha:b.l,'Lapidações':b.p.map(lapNome).join(', '),Tamanhos:b.mm.join(', ')}))));
+const start=async d=>{if(d&&d.step!==undefined)Object.assign(S,d);try{BASES=await fetch('data/bases.json').then(r=>r.json())}catch(e){$('panel').textContent='Não foi possível carregar as bases. Recarregue a página.';return}draw();route()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
