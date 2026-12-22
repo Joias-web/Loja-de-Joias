@@ -353,7 +353,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- ESTADO ---------- */
 const PAGE=24;
 const STEPS=[['cor','Cor'],['pedra','Pedra'],['lap','Lapidação'],['tipo','Tipo de joia'],['pub','Modelo'],['base','Base'],['mm','Tamanho'],['fim','Resumo']];
-const V='20261221b'; // muda a cada atualização para o navegador não usar arquivos antigos
+const V='20261222a'; // muda a cada atualização para o navegador não usar arquivos antigos
 const PUBS=[['fem','Feminino','<circle cx="32" cy="26" r="13"/><path d="M32 39v18M24 50h16"/>'],['masc','Masculino','<circle cx="28" cy="36" r="13"/><path d="M37 27 50 14M40 14h10v10"/>'],['todas','Todos os modelos','<circle cx="30" cy="30" r="12"/><path d="M30 42v16M23 52h14M39 21 50 10M41 10h9v9"/>']];
 const gNome=b=>({f:'Feminino',m:'Masculino',u:'Unissex'})[b.g]||'Feminino';
 let S={step:0,cor:null,pedra:null,lap:null,tipo:null,pub:null,base:null,mm:null,linha:'todas',vt:'anel',vl:'todas',vp:'todas',vg:'todas',lim:PAGE,vlim:PAGE};
